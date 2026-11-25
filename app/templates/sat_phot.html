@@ -208,16 +208,14 @@
                 errors.appendChild(item);
             }
 
-            $('#sat_table').DataTable().ajax.reload(null, false);
             closeButton.style.display = 'inline-block';
-            closeButton.onclick = () => {
+            const refreshPage = () => {
                 window.clearTimeout(closeUploadTimeout);
-                overlay.style.display = 'none';
+                window.location.reload();
             };
+            closeButton.onclick = refreshPage;
             submitButton.disabled = false;
-            closeUploadTimeout = window.setTimeout(() => {
-                overlay.style.display = 'none';
-            }, 3000);
+            closeUploadTimeout = window.setTimeout(refreshPage, 3000);
         });
     }
 </script>
