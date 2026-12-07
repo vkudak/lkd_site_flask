@@ -14,6 +14,8 @@ RUN ls
 
 # install the dependencies and packages in the requirements file
 RUN python3 -m pip install --upgrade pip
+RUN apt-get update && apt-get install -y --no-install-recommends git \
+    && rm -rf /var/lib/apt/lists/*
 
 RUN ls
 RUN python3 -m pip install -r requirements.txt

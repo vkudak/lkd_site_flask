@@ -9,6 +9,188 @@
                         <br>Filter={{ lc.band }}, dt={{ lc.dt }}, Observatory={{ lc.site }}
                     </h2>
 
+                    {% if current_user.is_authenticated and current_user.sat_access %}
+                    <button id="rso-status-button" type="button"
+                            data-endpoint="{{ url_for('api.lightcurves_lightcurve_rso_status', lc_id=lc.id) }}">
+                        RSO status
+                    </button>
+                    <dialog id="rso-status-dialog" aria-labelledby="rso-status-title">
+                        <div class="rso-dialog-content">
+                            <button id="rso-status-close" class="rso-dialog-close" type="button"
+                                    aria-label="Close">×</button>
+                            <h2 id="rso-status-title">RSO status</h2>
+                            <div id="rso-status-result" aria-live="polite">Loading prediction...</div>
+                        </div>
+                    </dialog>
+                    <style>
+                        #rso-status-button {
+                            border: 0;
+                            border-radius: 6px;
+                            padding: 10px 18px;
+                            background: #BD704D;
+                            color: #fff;
+                            font-size: 15px;
+                            cursor: pointer;
+                        }
+                        #rso-status-button:hover { background: #CC7F5C; }
+                        #rso-status-button:disabled { opacity: .65; cursor: wait; }
+                        #rso-status-dialog {
+                            width: min(620px, calc(100% - 32px));
+                            max-height: 85vh;
+                            padding: 0;
+                            border: 1px solid #30414A;
+                            border-radius: 12px;
+                            background: #16232D;
+                            color: #8EA2AD;
+                            color-scheme: dark;
+                            box-shadow: 0 16px 48px #0005;
+                        }
+                        #rso-status-dialog::backdrop { background: #07151dcc; }
+                        .rso-dialog-content { padding: 24px; text-align: left; }
+                        .rso-dialog-content h2 {
+                            margin: 0 36px 18px 0;
+                            color: #FFFFFF;
+                        }
+                        .rso-dialog-close {
+                            float: right;
+                            border: 0;
+                            background: transparent;
+                            color: #8EA2AD;
+                            font-size: 26px;
+                            cursor: pointer;
+                        }
+                        .rso-state {
+                            display: inline-block;
+                            border-radius: 999px;
+                            padding: 7px 13px;
+                            background: #263C41;
+                            color: #CEE2ED;
+                            font-size: 18px;
+                            font-weight: 700;
+                        }
+                        .rso-section { margin: 18px 0; }
+                        .rso-section h3 { margin: 0 0 10px; font-size: 16px; }
+                        .rso-score { margin: 8px 0; }
+                        .rso-score-label { display: flex; justify-content: space-between; gap: 12px; }
+                        .rso-score-track { height: 8px; margin-top: 4px; border-radius: 6px; background: #26343C; }
+                        .rso-score-fill { height: 100%; border-radius: inherit; background: #BD704D; }
+                        .rso-prediction {
+                            display: flex;
+                            justify-content: space-between;
+                            gap: 16px;
+                            padding: 9px 0;
+                            border-bottom: 1px solid #30414A;
+                        }
+                        .rso-note { color: #8EA2AD; font-size: 13px; }
+                    </style>
+                    <script>
+                        (() => {
+                            const button = document.getElementById("rso-status-button");
+                            const dialog = document.getElementById("rso-status-dialog");
+                            const result = document.getElementById("rso-status-result");
+                            const labels = {
+                                spin_period_s: "Spin period",
+                                precession_active: "Precession",
+                                precession_angle_deg: "Precession angle",
+                                precession_period_s: "Precession period",
+                                body_shape: "Body shape",
+                                solar_panel_count: "Solar panel count"
+                            };
+
+                            function addText(parent, tag, text, className) {
+                                const element = document.createElement(tag);
+                                element.textContent = text;
+                                if (className) element.className = className;
+                                parent.appendChild(element);
+                                return element;
+                            }
+
+                            function addScores(parent, title, scores) {
+                                const section = document.createElement("section");
+                                section.className = "rso-section";
+                                addText(section, "h3", title);
+                                Object.entries(scores).sort((a, b) => b[1] - a[1]).forEach(([name, score]) => {
+                                    const row = document.createElement("div");
+                                    row.className = "rso-score";
+                                    const label = document.createElement("div");
+                                    label.className = "rso-score-label";
+                                    addText(label, "span", name);
+                                    addText(label, "strong", `${Number(score).toFixed(1)}%`);
+                                    row.appendChild(label);
+                                    const track = document.createElement("div");
+                                    track.className = "rso-score-track";
+                                    const fill = document.createElement("div");
+                                    fill.className = "rso-score-fill";
+                                    fill.style.width = `${Math.max(0, Math.min(100, Number(score)))}%`;
+                                    track.appendChild(fill);
+                                    row.appendChild(track);
+                                    section.appendChild(row);
+                                });
+                                parent.appendChild(section);
+                            }
+
+                            function renderPrediction(data) {
+                                result.replaceChildren();
+                                addText(result, "div", data.predicted_state, "rso-state");
+                                addScores(result, "State scores", data.state_probabilities_percent);
+
+                                const predictions = document.createElement("section");
+                                predictions.className = "rso-section";
+                                addText(predictions, "h3", "Additional estimates");
+                                Object.entries(data.conditional_predictions).forEach(([key, value]) => {
+                                    if (value === null) return;
+                                    let display;
+                                    if (Object.prototype.hasOwnProperty.call(value, "estimate")) {
+                                        display = `${Number(value.estimate).toFixed(2)} ${value.unit}`;
+                                    } else if (Array.isArray(value.predicted)) {
+                                        display = value.predicted.join(", ") || "Not identified";
+                                    } else if (typeof value.predicted === "boolean") {
+                                        display = value.predicted ? "Active" : "Inactive";
+                                    } else {
+                                        display = String(value.predicted);
+                                    }
+                                    const row = document.createElement("div");
+                                    row.className = "rso-prediction";
+                                    addText(row, "strong", labels[key] || key);
+                                    addText(row, "span", display);
+                                    predictions.appendChild(row);
+                                    if (value.probabilities_percent) {
+                                        addScores(predictions, `${labels[key] || key} scores`,
+                                            value.probabilities_percent);
+                                    }
+                                });
+                                result.appendChild(predictions);
+                                addText(result, "p", data.probability_note, "rso-note");
+                            }
+
+                            button.addEventListener("click", async () => {
+                                button.disabled = true;
+                                result.textContent = "Loading prediction...";
+                                dialog.showModal();
+                                try {
+                                    const response = await fetch(button.dataset.endpoint, {
+                                        headers: { Accept: "application/json" }
+                                    });
+                                    const data = await response.json();
+                                    if (!response.ok) {
+                                        throw new Error(data.message || "Unable to load RSO status.");
+                                    }
+                                    renderPrediction(data);
+                                } catch (error) {
+                                    result.replaceChildren();
+                                    addText(result, "p", error.message);
+                                } finally {
+                                    button.disabled = false;
+                                }
+                            });
+
+                            document.getElementById("rso-status-close").addEventListener("click", () => {
+                                dialog.close();
+                            });
+                        })();
+                    </script>
+                    {% endif %}
+
 {#                    <script type="text/javascript" src="{{url_for('static', filename='js/d3.v5.js')}}"></script>#}
 {#                    <script type="text/javascript" src="{{url_for('static', filename='js/mpld3.v0.5.8.js')}}"></script>#}
 

@@ -1,0 +1,279 @@
+{
+  "auxiliary_targets": {
+    "body_shape": {
+      "exact_match_accuracy": 0.2363701865343047,
+      "per_shape": {
+        "cube": {
+          "accuracy": 0.5398687054679369,
+          "confusion_matrix": [
+            [
+              5455,
+              8684
+            ],
+            [
+              2811,
+              8032
+            ]
+          ],
+          "per_class": {
+            "absent": {
+              "f1": 0.48694487837536266,
+              "precision": 0.6599322526010162,
+              "recall": 0.38581229224131836,
+              "support": 14139
+            },
+            "present": {
+              "f1": 0.5828948800754744,
+              "precision": 0.4804977267288825,
+              "recall": 0.7407544037627962,
+              "support": 10843
+            }
+          }
+        },
+        "cylinder": {
+          "accuracy": 0.5907853654631334,
+          "confusion_matrix": [
+            [
+              11015,
+              4494
+            ],
+            [
+              5729,
+              3744
+            ]
+          ],
+          "per_class": {
+            "absent": {
+              "f1": 0.6830372368461849,
+              "precision": 0.6578475871954133,
+              "recall": 0.7102327680701528,
+              "support": 15509
+            },
+            "present": {
+              "f1": 0.42278809779233245,
+              "precision": 0.45447924253459576,
+              "recall": 0.3952285442837538,
+              "support": 9473
+            }
+          }
+        },
+        "prismatoid": {
+          "accuracy": 0.5640461132015051,
+          "confusion_matrix": [
+            [
+              11615,
+              8701
+            ],
+            [
+              2190,
+              2476
+            ]
+          ],
+          "per_class": {
+            "absent": {
+              "f1": 0.6808124029190235,
+              "precision": 0.8413618254255705,
+              "recall": 0.5717168734002757,
+              "support": 20316
+            },
+            "present": {
+              "f1": 0.3125670643186265,
+              "precision": 0.22152634875190122,
+              "recall": 0.5306472353193313,
+              "support": 4666
+            }
+          }
+        }
+      },
+      "skipped_shapes": {},
+      "status": "trained",
+      "test_count": 24982,
+      "train_count": 87268,
+      "trained_shapes": [
+        "cube",
+        "cylinder",
+        "prismatoid"
+      ],
+      "vocabulary": [
+        "cube",
+        "cylinder",
+        "prismatoid"
+      ]
+    },
+    "precession_active": {
+      "accuracy": 0.6008381351492929,
+      "confusion_matrix": [
+        [
+          2432,
+          2357
+        ],
+        [
+          1453,
+          3303
+        ]
+      ],
+      "per_class": {
+        "active": {
+          "f1": 0.6342165898617511,
+          "precision": 0.5835689045936395,
+          "recall": 0.6944911690496215,
+          "support": 4756
+        },
+        "inactive": {
+          "f1": 0.5607562831450311,
+          "precision": 0.625997425997426,
+          "recall": 0.5078304447692629,
+          "support": 4789
+        }
+      },
+      "status": "trained",
+      "test_count": 9545,
+      "train_count": 33353
+    },
+    "precession_angle_deg": {
+      "mae": 6.023444591836747,
+      "rmse": 7.0192090769472255,
+      "status": "trained",
+      "test_count": 4756,
+      "train_count": 16776
+    },
+    "precession_period_s": {
+      "mae": 39.03317358267944,
+      "rmse": 45.286586870847,
+      "status": "trained",
+      "test_count": 4756,
+      "train_count": 16776
+    },
+    "solar_panel_count": {
+      "accuracy": 0.464894724201425,
+      "mae": 0.6944199823873188,
+      "rmse": 1.0065035497030335,
+      "status": "trained",
+      "test_count": 24982,
+      "train_count": 87268
+    },
+    "spin_period_s": {
+      "mae": 29.044716832388467,
+      "rmse": 36.15054326110894,
+      "status": "trained",
+      "test_count": 9545,
+      "train_count": 33353
+    }
+  },
+  "balanced_accuracy": 0.7862587680254229,
+  "class_counts": {
+    "Rotating": 42898,
+    "Rotating (Tumbling)": 26368,
+    "Stable": 42984
+  },
+  "confusion_matrix_labels_stable_rotating_tumbling": [
+    [
+      8797,
+      631,
+      147
+    ],
+    [
+      577,
+      5151,
+      3817
+    ],
+    [
+      1,
+      583,
+      5278
+    ]
+  ],
+  "per_class": {
+    "Rotating": {
+      "f1-score": 0.6475172847265871,
+      "precision": 0.8092694422623723,
+      "recall": 0.5396542692509168,
+      "support": 9545.0
+    },
+    "Rotating (Tumbling)": {
+      "f1-score": 0.6988877118644068,
+      "precision": 0.5710885089807402,
+      "recall": 0.9003752985329239,
+      "support": 5862.0
+    },
+    "Stable": {
+      "f1-score": 0.92844327176781,
+      "precision": 0.9383466666666667,
+      "recall": 0.9187467362924282,
+      "support": 9575.0
+    },
+    "accuracy": 0.7695941077575854,
+    "macro avg": {
+      "f1-score": 0.7582827561196014,
+      "precision": 0.7729015393032598,
+      "recall": 0.7862587680254229,
+      "support": 24982.0
+    },
+    "weighted avg": {
+      "f1-score": 0.7672434783780805,
+      "precision": 0.8028527339433502,
+      "recall": 0.7695941077575854,
+      "support": 24982.0
+    }
+  },
+  "per_source": {
+    "postgresql": {
+      "balanced_accuracy": null,
+      "confusion_matrix": null,
+      "per_class": null,
+      "test_count": 0
+    },
+    "synthetic": {
+      "balanced_accuracy": 0.7862587680254229,
+      "confusion_matrix": [
+        [
+          8797,
+          631,
+          147
+        ],
+        [
+          577,
+          5151,
+          3817
+        ],
+        [
+          1,
+          583,
+          5278
+        ]
+      ],
+      "per_class": {
+        "Rotating": {
+          "f1": 0.6475172847265871,
+          "precision": 0.8092694422623723,
+          "recall": 0.5396542692509168,
+          "support": 9545
+        },
+        "Rotating (Tumbling)": {
+          "f1": 0.6988877118644068,
+          "precision": 0.5710885089807402,
+          "recall": 0.9003752985329239,
+          "support": 5862
+        },
+        "Stable": {
+          "f1": 0.92844327176781,
+          "precision": 0.9383466666666667,
+          "recall": 0.9187467362924282,
+          "support": 9575
+        }
+      },
+      "test_count": 24982
+    }
+  },
+  "seed": 42,
+  "split_counts": {
+    "test": 24982,
+    "train": 87268
+  },
+  "test_class_counts": {
+    "Rotating": 9545,
+    "Rotating (Tumbling)": 5862,
+    "Stable": 9575
+  },
+  "test_size": 0.2
+}

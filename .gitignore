@@ -16,3 +16,4 @@ coverage.json
 cache/
 dev.db
 plans.md
+/artifacts/

@@ -37,6 +37,12 @@ Run:
 or simply  
 `gunicorn -c gunicorn_myconf.py run:app`
 
+The RSO status endpoint uses the `satellite-lc-ml` package from its private
+GitHub repository. The build environment must have permission to install that
+repository. Place the trusted source-aware model artifact at
+`artifacts/satellite-state-v1/model.joblib`, or set `RSO_MODEL_PATH` to its
+location. Model artifacts use joblib and must not be accepted from users.
+
 For server - write your own gunicorn_conf.py and  make a Service according to instruction from DigitalOcean website  
 Server Tips:
 [Flask + Gunicorn + NGINX](https://www.digitalocean.com/community/tutorials/how-to-serve-flask-applications-with-gunicorn-and-nginx-on-ubuntu-22-04#step-5-configuring-nginx-to-proxy-requests)  

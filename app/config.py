@@ -10,6 +10,10 @@ class Config:
     # SESSION_COOKIE_NAME = environ.get('SESSION_COOKIE_NAME')
     STATIC_FOLDER = 'static'
     TEMPLATES_FOLDER = 'templates'
+    RSO_MODEL_PATH = environ.get(
+        'RSO_MODEL_PATH',
+        path.abspath(path.join(basedir, 'rso_llm_model', 'model.joblib')),
+    )
 
     # https://stackoverflow.com/questions/58866560/flask-sqlalchemy-pool-pre-ping-only-working-sometimes
     # SQLALCHEMY_POOL_RECYCLE = 20  # 35  # value less than backend’s timeout

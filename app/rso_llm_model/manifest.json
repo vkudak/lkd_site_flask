@@ -1,0 +1,140 @@
+{
+  "auxiliary_targets": {
+    "body_shape": {
+      "definition": "Synthetic records only; multi-label target from render.body_shape.",
+      "source": "synthetic",
+      "status": "trained",
+      "vocabulary": [
+        "cube",
+        "cylinder",
+        "prismatoid"
+      ]
+    },
+    "precession_active": {
+      "definition": "Synthetic Rotating records only.",
+      "source": "synthetic",
+      "status": "trained"
+    },
+    "precession_angle_deg": {
+      "definition": "Synthetic Rotating records with active precession only.",
+      "source": "synthetic",
+      "status": "trained"
+    },
+    "precession_period_s": {
+      "definition": "Synthetic Rotating records with active precession only.",
+      "source": "synthetic",
+      "status": "trained"
+    },
+    "solar_panel_count": {
+      "definition": "Synthetic records only; discrete count from render metadata.",
+      "source": "synthetic",
+      "status": "trained"
+    },
+    "spin_period_s": {
+      "definition": "Synthetic Rotating records only; defined for Rotating state.",
+      "source": "synthetic",
+      "status": "trained"
+    }
+  },
+  "classes": [
+    "Stable",
+    "Rotating",
+    "Rotating (Tumbling)"
+  ],
+  "feature_names": [
+    "light_curve_amplitude",
+    "light_curve_beyond_1_std",
+    "light_curve_linear_fit_slope",
+    "light_curve_linear_fit_slope_sigma",
+    "light_curve_linear_fit_reduced_chi2",
+    "n_observations",
+    "duration_seconds",
+    "median_cadence_seconds",
+    "max_gap_ratio",
+    "signal_std",
+    "signal_mad",
+    "signal_range_p95_p05",
+    "signal_trend_per_second",
+    "measurement_errors_available",
+    "geometry_available",
+    "geometry_range_m_available",
+    "geometry_range_m_mean",
+    "geometry_range_m_std",
+    "geometry_phase_angle_deg_available",
+    "geometry_phase_angle_deg_mean",
+    "geometry_phase_angle_deg_std",
+    "geometry_elevation_deg_available",
+    "geometry_elevation_deg_mean",
+    "geometry_elevation_deg_std",
+    "geometry_solar_illumination_fraction_available",
+    "geometry_solar_illumination_fraction_mean",
+    "geometry_solar_illumination_fraction_std",
+    "geometry_eclipsed_available",
+    "geometry_eclipsed_mean",
+    "geometry_eclipsed_std",
+    "geometry_visible_available",
+    "geometry_visible_mean",
+    "geometry_visible_std",
+    "geometry_shadow_state_available",
+    "geometry_shadow_sunlit_fraction",
+    "geometry_shadow_penumbra_fraction",
+    "geometry_shadow_umbra_fraction"
+  ],
+  "grouped_split": "synthetic model/run; PostgreSQL satellite where available",
+  "model": "LightGBM LGBMClassifier",
+  "schema_version": 2,
+  "source_weighting": "Each enabled source contributes equal total sample weight in the training split",
+  "sources": {
+    "class_counts": {
+      "combined": {
+        "Rotating": 42898,
+        "Rotating (Tumbling)": 26368,
+        "Stable": 42984
+      },
+      "postgresql": {
+        "Rotating": 0,
+        "Rotating (Tumbling)": 0,
+        "Stable": 0
+      },
+      "synthetic": {
+        "Rotating": 42898,
+        "Rotating (Tumbling)": 26368,
+        "Stable": 42984
+      }
+    },
+    "enabled": {
+      "postgresql": false,
+      "synthetic": true
+    },
+    "exclusion_reasons": {
+      "postgresql": {},
+      "synthetic": {}
+    },
+    "input_counts": {
+      "postgresql": 0,
+      "synthetic": 112250,
+      "synthetic_loaded": 112250
+    }
+  },
+  "synthetic_directories": [
+    "/home/vkudak/LKD/test_train_set/dataset_0",
+    "/home/vkudak/LKD/test_train_set/dataset_1",
+    "/home/vkudak/LKD/test_train_set/dataset_2",
+    "/home/vkudak/LKD/test_train_set/dataset_3",
+    "/home/vkudak/LKD/test_train_set/dataset_4"
+  ],
+  "target": "state",
+  "target_definitions": {
+    "Rotating": "attitude.rotating=true and attitude.tumbling_active=false",
+    "Rotating (Tumbling)": "attitude.tumbling_active=true",
+    "Stable": "attitude.rotating=false and attitude.tumbling_active=false",
+    "postgresql": "stable_status=true maps to Stable; false maps to Rotating"
+  },
+  "versions": {
+    "light-curve": "0.13.3",
+    "lightgbm": "4.7.0",
+    "numpy": "2.2.6",
+    "satellite-lc-ml": "0.1.0",
+    "scikit-learn": "1.7.2"
+  }
+}
