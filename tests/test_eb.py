@@ -24,6 +24,26 @@ def test_eb_list_login_required(client):
     assert response.status_code == 302  # Перевіряємо, що користувача редіректить
     assert "/login" in response.headers["Location"]
 
+
+def test_empty_eb_ajax(client, auth):
+    create_super_user()
+    auth.login("super_user", "user_pass")
+
+    response = client.post("/ajax_eb", data={
+        "draw": "1",
+        "start": "0",
+        "length": "15",
+        "search[value]": "",
+        "order[0][column]": "4",
+        "order[0][dir]": "asc",
+        "columns[4][data]": "rise",
+    })
+
+    assert response.status_code == 200
+    assert response.json["iTotalRecords"] == 0
+    assert response.json["iTotalDisplayRecords"] == 0
+    assert response.json["aaData"] == []
+
 def test_add_eb(client, auth):
     create_super_user()
     auth.login("super_user", "user_pass")

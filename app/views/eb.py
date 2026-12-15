@@ -131,6 +131,9 @@ def get_stars_query(s_value, r_start, r_length):
         ))
     total_filtered = query.count()
 
+    if total_filtered == 0:
+        return [], 0, []
+
     # Total number of records without filtering
     # _, totalRecords = Star.count_sat()
 
@@ -243,32 +246,38 @@ def get_stars_query(s_value, r_start, r_length):
 
 
 @eb_bp.route("/ajax_eb", methods=["POST"])
+@login_required
 def ajax_file_eb():
     try:
         if request.method == 'POST':
-            draw = request.form['draw']
-            search_value = request.form["search[value]"]
+            draw = request.form.get('draw', 0)
+            search_value = request.form.get("search[value]", "")
             search_value = search_value.replace(" ", "%")
 
-            start = request.form.get('start', type=int)
-            length = request.form.get('length', type=int)
+            start = request.form.get('start', 0, type=int)
+            length = request.form.get('length', 15, type=int)
 
             stars, total_filtered, data = get_stars_query(search_value, start, length)
 
             response = {
                 'draw': draw,
-                # 'iTotalRecords': totalRecords,
                 'iTotalRecords': Star.query.count(),
                 'iTotalDisplayRecords': total_filtered,
                 'aaData': data,
             }
             return jsonify(response)
     except Exception as e:
-        # print(e)
         current_app.logger.error(f"""Error in ajax_file_eb function.
         \nDetailed error: {e}
         \nError class: {e.__class__.__name__}
-        """)
+        """, exc_info=True)
+        return jsonify({
+            'draw': request.form.get('draw', 0),
+            'iTotalRecords': 0,
+            'iTotalDisplayRecords': 0,
+            'aaData': [],
+            'error': 'Unable to load eclipsing binary systems.',
+        }), 500
 
 
 class AddObsForm(FlaskForm):

@@ -345,7 +345,7 @@ def plot_periods_bokeh(sat_id):
     tools = 'pan,wheel_zoom,box_zoom,reset,save'
     title = f"Satellite Name:{sat.name}, NORAD:{sat.norad}, COSPAR:{sat.cospar}"
 
-    plot = figure(title=title, height=400, width=800,
+    plot = figure(title=title, height=400, width=1100,
                   x_axis_type='datetime', min_border=10,
                   # y_range=(max(lc.mag) + dm, min(lc.mag) - dm),
                   tools=tools
@@ -404,7 +404,7 @@ def plot_lc_bokeh(lc_id):
     else:
         dm = max(lc.mag_err)
 
-    plot = figure(title=title, height=400, width=800,
+    plot = figure(title=title, height=400, sizing_mode="stretch_width", min_width=800,
                   x_axis_type='datetime', min_border=10,
                   y_range=(max(lc.mag) + dm, min(lc.mag) - dm),
                   tools=tools
@@ -487,7 +487,7 @@ def plot_lc_bokeh(lc_id):
     plot.add_tools(hover)
     #####
 
-    p2 = figure(height=150, width=800, x_range=plot.x_range,
+    p2 = figure(height=150, sizing_mode="stretch_width", min_width=800, x_range=plot.x_range,
                 y_axis_location="left", x_axis_type='datetime')
     p2.output_backend = "svg"
     p2.yaxis.axis_label = r"elevation [deg]"
@@ -498,7 +498,7 @@ def plot_lc_bokeh(lc_id):
                                                minsec="%H:%M:%S",
                                                hours="%H:%M:%S")
 
-    p3 = figure(height=150, width=800, x_range=plot.x_range,
+    p3 = figure(height=150, sizing_mode="stretch_width", min_width=800, x_range=plot.x_range,
                 y_axis_location="left", x_axis_type='datetime')
     p3.output_backend = "svg"
     p3.yaxis.axis_label = r"Azimuth [deg]"
@@ -508,7 +508,8 @@ def plot_lc_bokeh(lc_id):
                                                minutes="%H:%M:%S",
                                                minsec="%H:%M:%S",
                                                hours="%H:%M:%S")
-    layout = gridplot([[plot], [p2], [p3]], merge_tools=False, toolbar_options=dict(logo=None))
+    layout = gridplot([[plot], [p2], [p3]], merge_tools=False,
+                      sizing_mode="stretch_width", toolbar_options=dict(logo=None))
 
     return lc, layout
 
@@ -552,7 +553,7 @@ def plot_lc_multi_bokeh(lc_id):
         dm = max(lc_selected.mag_err)
 
     title = title1 + "\n" + title2
-    p1 = figure(title=title, height=400, width=800,
+    p1 = figure(title=title, height=400, sizing_mode="stretch_width", min_width=800,
                 x_axis_type='datetime', min_border=10,
                 y_range=(max_mag + dm, min_mag - dm),
                 tools=tools
@@ -614,7 +615,7 @@ def plot_lc_multi_bokeh(lc_id):
         p1.add_tools(hover)
         #####
 
-    p2 = figure(height=150, width=800, x_range=p1.x_range,
+    p2 = figure(height=150, sizing_mode="stretch_width", min_width=800, x_range=p1.x_range,
                 y_axis_location="left", x_axis_type='datetime')
     p2.output_backend = "svg"
     p2.yaxis.axis_label = r"elevation [deg]"
@@ -626,7 +627,7 @@ def plot_lc_multi_bokeh(lc_id):
                                                minsec="%H:%M:%S",
                                                hours="%H:%M:%S")
 
-    p3 = figure(height=150, width=800, x_range=p1.x_range,
+    p3 = figure(height=150, sizing_mode="stretch_width", min_width=800, x_range=p1.x_range,
                 y_axis_location="left", x_axis_type='datetime')
     p3.output_backend = "svg"
     p3.yaxis.axis_label = r"Azimuth [deg]"
@@ -637,7 +638,8 @@ def plot_lc_multi_bokeh(lc_id):
                                                minutes="%H:%M:%S",
                                                minsec="%H:%M:%S",
                                                hours="%H:%M:%S")
-    layout = gridplot([[p1], [p2], [p3]], merge_tools=False, toolbar_options=dict(logo=None))
+    layout = gridplot([[p1], [p2], [p3]], merge_tools=False,
+                      sizing_mode="stretch_width", toolbar_options=dict(logo=None))
 
     return lc_selected, layout
 

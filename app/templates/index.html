@@ -1,51 +1,44 @@
 {% extends 'base.html' %}
-        {% block content %}
-        <!--<div id="page">-->
-            <!--<div id="content">-->
-                <div id="post1" style="display: table">
-                <br>
+{% block title %}Laboratory of Space Research, Uzhhorod{% endblock %}
+{% block content %}
+<main class="home-hero">
+    <section class="home-intro">
+        <div>
+            <p class="eyebrow">Uzhhorod National University</p>
+            <h2>Laboratory of Space Research</h2>
+            <p class="intro-text">
+                We study near-Earth space and small bodies of the Solar System through
+                astronomical observations, astrometry and photometry.
+            </p>
+            <div class="intro-actions">
+                <a class="primary-button" href="{{ url_for('home.about') }}">Explore our instruments</a>
+            </div>
+            <a class="primary-button excursion-link" href="{{ url_for('moon.moon_view') }}">Excursion forecast</a>
+        </div>
+        <img src="{{ url_for('static', filename='images/AVR2.jpg') }}"
+             width="500" height="350"
+             alt="AVR-2 telescope at the Laboratory of Space Research" />
+    </section>
 
-                    <h2>Welcome to Laboratory of Space Research, UzhU</h2>
-                    <img class="alignleft" src="{{url_for('static', filename='images/AVR2.jpg') }}"
-                    width="500" height="350" alt="" />
-{#                    <p style="margin-bottom: 0.2em"> <b> Main research areas in LSR are: </b></p>#}
-                    <h3 style="margin-bottom: 0.2em"> Main research areas in LSR are:</h3>
-                        <ul style="list-style: circle; margin-bottom: 0.2em; margin-left: auto; margin-right: auto; padding-left: 550px">
-                            <li style="border-top: none; padding: 0; border-bottom: none">Artificial Satellites (Astrometry and Photometry GEO/LEO objects)</li>
-                            <li style="border-top: none; padding: 0; border-bottom: none"> Variable Stars </li>
-                            <li style="border-top: none; padding: 0; border-bottom: none"> Asteroids </li>
-                        </ul>
-                    <p style="margin-bottom: 0.2em"> <b>Our instruments are listed <a href="{{ url_for('home.about') }}">here</a> </b></p>
-                    <br>
-
-                        <h2> Projects </h2>
-                            <a href="{{ url_for('eb.eb_phot') }}"> Photometry of Selected Eclipsing Binary Systems </a><br>
-                            <a href=https://hebe.astro.amu.edu.pl/p_about.php> Selection Effects in Spins and Shapes of Asteroids </a><br>
-                            <a href="{{ url_for('sat.sat_phot') }}"> Database of Artificial Satellites Photometry</a><br>
-                    <br>
-                    <a href="{{ url_for('sat_view.sat_select') }}"> LEO Satellites Pass Prediction</a>
-
-                    <br>
-{#                    <br>#}
-{#                    <br>#}
-                    <a href="{{ url_for('moon.moon_view') }}"> Прогноз для екскурсій</a>
-
-                </div>
-
-
-{#{% with messages = get_flashed_messages() %}#}
-{#    {% if messages %}#}
-{#    <ul>#}
-{#        {% for message in messages %}#}
-{#        <li style="color:red">{{ message }}</li>#}
-{#        {% endfor %}#}
-{#    </ul>#}
-{#    {% endif %}#}
-{#{% endwith %}#}
-
-                <br class="clearfix" />
-            <!--</div>-->
-
-            <!--<br class="clearfix" />-->
-        <!--</div>-->
-        {% endblock %}
+    <section class="research-section" aria-labelledby="research-heading">
+        <h2 id="research-heading">Main research areas</h2>
+        <div class="research-grid">
+            <a class="research-card" href="{{ url_for('sat.sat_phot') }}">
+                <span class="research-number">01</span>
+                <h3>RSO observation</h3>
+                <p>Astrometry and photometry of GEO and LEO objects.</p>
+            </a>
+            <a class="research-card" href="{{ url_for('eb.eb_phot') }}">
+                <span class="research-number">02</span>
+                <h3>Variable stars</h3>
+                <p>Photometric observations and light curve analysis.</p>
+            </a>
+            <a class="research-card" href="https://hebe.astro.amu.edu.pl/p_about.php">
+                <span class="research-number">03</span>
+                <h3>Asteroids</h3>
+                <p>Studies of asteroid shapes, spins and selection effects.</p>
+            </a>
+        </div>
+    </section>
+</main>
+{% endblock %}

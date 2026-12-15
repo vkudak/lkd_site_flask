@@ -5,7 +5,11 @@
 
 {#{% if sat_search is defined and sat_search != None and sat_search.get_lcs()|length %}#}
 {% if sat_search is defined and sat_search != None %}
-<br>
+<nav class="satellite-breadcrumb" aria-label="Breadcrumb">
+    <a href="{{ url_for('sat.sat_phot') }}">RSO photometry DB</a>
+    <span aria-hidden="true">›</span>
+    <span aria-current="page">NORAD {{ sat_search.norad }}{% if sat_search.name %} — {{ sat_search.name }}{% endif %}</span>
+</nav>
     <div style="text-align: center;">
         <p style="text-align:left;margin:0 auto;display: inline-block;">
             Satellite NORAD=<b>{{sat_search.norad }}</b>,
@@ -18,16 +22,16 @@
 
 
 {% if chckb == True %}
-    <input id="multi_ckbox" type="checkbox" checked onchange="multi_ajaxRequest()" />
+    <input id="multi_ckbox" type="checkbox" checked />
 {% else %}
-    <input id="multi_ckbox" type="checkbox" onchange="multi_ajaxRequest()" />
+    <input id="multi_ckbox" type="checkbox" />
 {% endif %}
 
 
     <a style="margin-left: 50px;;" href="{{url_for('sat.sat_plot_periods', sat_id=sat_search.id) }}"> Plot All Periods </a>
     </div>
-        <div id="lc_table" style="width:80%; max-width: 1100px; margin-right: auto; margin-left: auto">
-         <table id="sat_lc" class="display" style="width:100%;" >
+        <div id="lc_table" class="satellite-wide-table">
+         <table id="sat_lc" class="display satellite-data-table">
             <thead>
               <tr>
                   <th style="text-align:center;">DateTime Start (UT)</th>
@@ -139,6 +143,8 @@
         })
 
     }
+
+    document.getElementById("multi_ckbox").addEventListener("change", multi_ajaxRequest);
     </script>
 
 {% endblock %}

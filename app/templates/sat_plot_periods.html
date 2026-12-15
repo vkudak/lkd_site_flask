@@ -1,5 +1,12 @@
 {% extends 'base.html' %}
         {% block content %}
+                <nav class="satellite-breadcrumb" aria-label="Breadcrumb">
+                    <a href="{{ url_for('sat.sat_phot') }}">RSO photometry DB</a>
+                    <span aria-hidden="true">›</span>
+                    <a href="{{ url_for('sat.sat_details', sat_id=sat.id) }}">NORAD {{ sat.norad }}{% if sat.name %} — {{ sat.name }}{% endif %}</a>
+                    <span aria-hidden="true">›</span>
+                    <span aria-current="page">All periods</span>
+                </nav>
                 <div id="post12" style="width:100%; margin-right: auto; margin-left: auto; text-align: center;" >
                     <br>
                     <h2>Details of Satellite

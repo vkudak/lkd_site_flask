@@ -1,26 +1,36 @@
 {% extends 'base.html' %}
         {% block content %}
 <script src="{{ STATIC_PREFIX }}js/lkd_scripts.js?v={random number/string}"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const form = document.forms.add_obs;
+    if (form) {
+        form.addEventListener("submit", function (event) {
+            if (!validate_obsForm()) event.preventDefault();
+        });
+    }
+    const nowButton = document.getElementById("now");
+    if (nowButton) nowButton.addEventListener("click", now_time);
+});
+</script>
 
 <div id="post3">
-    <a id="show_id" onclick="sp_f1();" class="link" style="cursor: pointer;">[+Add Observation]</a>
-        <span id="spoiler_id" style="display: none">
-            <a onclick="sp_f2();" class="link" style="cursor: pointer;">[Hide Observation window]</a> <br>
-                            <!--<div id="add_obs">-->
-                              <FORM name="add_obs" action="/journal.html" method="post" enctype="multipart/form-data"
-                                    onsubmit="return validate_obsForm()">{% csrf_token %}
-                              <!--<P>-->
-                                <LABEL for="text">DateTime:</LABEL>
+    <details id="spoiler_id">
+        <summary>[+Add Observation]</summary>
+                            <div id="add_obs">
+                              <form name="add_obs" action="/journal.html" method="post" enctype="multipart/form-data"
+                                    novalidate>{% csrf_token %}
+                                <label for="text">DateTime:</label>
                                 <input type="date" name="obs_date">&nbsp;&nbsp;
                                   <input type="time" id='ntime' name="obs_time" value="07:00">
-                                  <label id='now' onclick='now_time();'>Now</label>
+                                  <button type="button" id="now">Now</button>
                                   <br>
-                                <LABEL for="text">Description: </LABEL><br>
+                                <label for="text">Description:</label><br>
                                 <textarea name="obs_desc" id="text" cols=45 rows=10></textarea><br>
-                                <LABEL for="file">File: </LABEL>
+                                <label for="file">File:</label>
                                 <input type="file" multiple name="content" id="file"><br>
 
-                                <LABEL for="select">Type: </LABEL>
+                                <label for="select">Type:</label>
                                 <select id="select" name="obs_type">
                                     {% for type in types %}
                                     <option value="{{type.name}}">{{type.name}}</option>
@@ -29,12 +39,11 @@
                                     {% endfor %}
                                 </select><br>
                                 <p>
-                                    <INPUT type="submit" value="Додати"> <INPUT type="reset">
+                                    <input type="submit" value="Додати"> <input type="reset">
                                 </p>
-                              <!--</P>-->
-                              </FORM>
-                            <!--</div>-->
-        </span>
+                              </form>
+                            </div>
+    </details>
         <hr size="1" color="#8EA2AD">
             <!--color="#CC7F5C">-->
 

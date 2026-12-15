@@ -55,7 +55,7 @@ function confirmAction(){
                 <thead>
                     <tr style="line-height: 20px;">
                         <th style="text-align:center;">
-                            <input type="checkbox" id="select-all" onclick="toggleAllCheckboxes(this)">
+                            <input type="checkbox" id="select-all">
                             Select
                         </th>
 {#                        <th style="text-align:center;">Select</th>#}
@@ -81,7 +81,7 @@ function confirmAction(){
                                 <!-- Кнопка для видалення супутника -->
                                 <button type="submit" id="red_btn"
                                         formaction="{{ url_for('sat_view.delete_satellite', norad=satellite.norad) }}"
-                                        formmethod="post" onclick='return confirmAction()'>
+                                        formmethod="post" class="delete-satellite">
                                     Delete
                                 </button>
                             </td>
@@ -176,6 +176,18 @@ function confirmAction(){
     </div>
 
 <script>
+    document.getElementById('select-all').addEventListener('change', function () {
+        toggleAllCheckboxes(this);
+    });
+
+    document.querySelectorAll('.delete-satellite').forEach(function (button) {
+        button.addEventListener('click', function (event) {
+            if (!confirmAction()) {
+                event.preventDefault();
+            }
+        });
+    });
+
     // Ініціалізація DataTable для зручності
     $(document).ready(function () {
         $('#satellites-table').DataTable(

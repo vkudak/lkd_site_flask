@@ -2,26 +2,25 @@
     {% block content %}
     <!--<div id="page">-->
         <!--<div id="content">-->
-            <div id=wrapper2>
+            <div id="wrapper2">
 
-        <div id="telescope-menu">
-            <!-- <h2>Telescope Menu</h2> -->
+        <aside id="telescope-menu" aria-label="Instruments">
             <ul>
-                <li id="menu_list"><a href="#" onclick="showContent('welcome')">Welcome</a></li>
+            <li id="menu_list"><button type="button" class="instrument-link" data-item="welcome">Welcome</button></li>
                 <li id="menu_list"><b>Instruments:</b></li>
-                <ol id="menu_list" style="margin-left: 15%;">
-                    <li id="menu_list"><a href="#" onclick="showContent('BRC-250M')">BRC-250M</a></li>
-                    <li id="menu_list"><a href="#" onclick="showContent('ChV-400')">ChV-400</a></li>
-                    <li id="menu_list"><a href="#" onclick="showContent('TwinPhot')">TwinPhot</a></li>
-                    <li id="menu_list"><a href="#" onclick="showContent('TPL-1M')">TPL-1M</a></li>
-                    <li id="menu_list"><a href="#" onclick="showContent('AFU')">AFU-75</a></li>
-                    <li id="menu_list"><a href="#" onclick="showContent('MAK180')">SkyWatcher MC 180</a></li>
-                    <li id="menu_list"><a href="#" onclick="showContent('AstroFi')">Celestron Astro Fi 6</a></li>
-                    <li id="menu_list"><a href="#" onclick="showContent('Lunt_50')">Lunt 50</a></li>
-                    <li id="menu_list"><a href="#" onclick="showContent('AVR')">AVR-2</a></li>
+                <ol id="menu_list" class="instrument-list">
+                <li id="menu_list"><button type="button" class="instrument-link" data-item="BRC-250M">BRC-250M</button></li>
+                <li id="menu_list"><button type="button" class="instrument-link" data-item="ChV-400">ChV-400</button></li>
+                <li id="menu_list"><button type="button" class="instrument-link" data-item="TwinPhot">TwinPhot</button></li>
+                <li id="menu_list"><button type="button" class="instrument-link" data-item="TPL-1M">TPL-1M</button></li>
+                <li id="menu_list"><button type="button" class="instrument-link" data-item="AFU">AFU-75</button></li>
+                <li id="menu_list"><button type="button" class="instrument-link" data-item="MAK180">SkyWatcher MC 180</button></li>
+                <li id="menu_list"><button type="button" class="instrument-link" data-item="AstroFi">Celestron Astro Fi 6</button></li>
+                <li id="menu_list"><button type="button" class="instrument-link" data-item="Lunt_50">Lunt 50</button></li>
+                <li id="menu_list"><button type="button" class="instrument-link" data-item="AVR">AVR-2</button></li>
                 </ol>
             </ul>
-        </div>
+        </aside>
 
 
         <!-- <div id="content"> -->
@@ -205,8 +204,11 @@
             contentDiv.innerHTML = content;
         }
             // Set default content to "Welcome" when the page loads
-            window.onload = function() {
-                showContent('welcome');
-            }
+            document.querySelectorAll("[data-item]").forEach(function (button) {
+                button.addEventListener("click", function () {
+                    showContent(button.dataset.item);
+                });
+            });
+            showContent('welcome');
         </script>
     {% endblock %}

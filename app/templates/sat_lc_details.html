@@ -1,6 +1,13 @@
 {% extends 'base.html' %}
         {% block content %}
-                <div id="post12" style="width:100%; margin-right: auto; margin-left: auto; text-align: center;" >
+                <nav class="satellite-breadcrumb" aria-label="Breadcrumb">
+                    <a href="{{ url_for('sat.sat_phot') }}">RSO photometry DB</a>
+                    <span aria-hidden="true">›</span>
+                    <a href="{{ url_for('sat.sat_details', sat_id=lc.sat.id) }}">NORAD {{ lc.sat.norad }}{% if lc.sat.name %} — {{ lc.sat.name }}{% endif %}</a>
+                    <span aria-hidden="true">›</span>
+                    <span aria-current="page">LC {{ lc.id }} plot</span>
+                </nav>
+                <div id="post12" class="satellite-lc-page">
                     {{ bokeh_resources | safe }}
                     <br>
                     <h2>Details of Satellite
@@ -9,11 +16,18 @@
                         <br>Filter={{ lc.band }}, dt={{ lc.dt }}, Observatory={{ lc.site }}
                     </h2>
 
+                    <div class="lc-action-bar">
+                        {% if current_user.is_authenticated and current_user.sat_access %}
+                        <button id="rso-status-button" type="button"
+                                data-endpoint="{{ url_for('api.lightcurves_lightcurve_rso_status', lc_id=lc.id) }}">
+                            RSO status
+                        </button>
+                        {% endif %}
+                        <a class="lc-action-button" href="{{ url_for('sat.sat_lc_period_plot', lc_id=lc.id) }}">
+                            LSP period
+                        </a>
+                    </div>
                     {% if current_user.is_authenticated and current_user.sat_access %}
-                    <button id="rso-status-button" type="button"
-                            data-endpoint="{{ url_for('api.lightcurves_lightcurve_rso_status', lc_id=lc.id) }}">
-                        RSO status
-                    </button>
                     <dialog id="rso-status-dialog" aria-labelledby="rso-status-title">
                         <div class="rso-dialog-content">
                             <button id="rso-status-close" class="rso-dialog-close" type="button"
@@ -23,17 +37,43 @@
                         </div>
                     </dialog>
                     <style>
+                        .lc-action-bar {
+                            display: flex;
+                            justify-content: center;
+                            align-items: center;
+                            flex-wrap: wrap;
+                            gap: 10px;
+                            margin: 0 0 18px;
+                        }
                         #rso-status-button {
-                            border: 0;
+                            border: 1px solid #BD704D;
                             border-radius: 6px;
                             padding: 10px 18px;
-                            background: #BD704D;
+                            background: rgba(189, 112, 77, 0.12);
                             color: #fff;
                             font-size: 15px;
                             cursor: pointer;
                         }
                         #rso-status-button:hover { background: #CC7F5C; }
                         #rso-status-button:disabled { opacity: .65; cursor: wait; }
+                        .lc-action-button {
+                            display: inline-flex;
+                            align-items: center;
+                            min-height: 38px;
+                            padding: 0 18px;
+                            border: 1px solid #BD704D;
+                            border-radius: 6px;
+                            background: rgba(189, 112, 77, 0.12);
+                            color: #FFFFFF;
+                            font-size: 15px;
+                            text-decoration: none;
+                        }
+                        .lc-action-button:hover,
+                        .lc-action-button:focus-visible {
+                            background: #BD704D;
+                            color: #FFFFFF;
+                            text-decoration: none;
+                        }
                         #rso-status-dialog {
                             width: min(620px, calc(100% - 32px));
                             max-height: 85vh;
@@ -196,7 +236,7 @@
 
 {#                    <img class="aligncenter" src="{{ url_for('static', filename=lc_graph).replace('tmp_sat%5C', 'tmp_sat/') }}"#}
 {#                    width="800" height="500" alt="" />#}
-                    <div style="width:800px; margin-right: auto; margin-left: auto; border-collapse: collapse;">
+                    <div class="satellite-lc-plot">
                         {{ lc_graph_div | safe }}
                     </div>
                     {{ lc_graph_script | safe }}

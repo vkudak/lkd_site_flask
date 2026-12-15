@@ -1,89 +1,91 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
-<!--
-Design by Free CSS Templates
-http://www.freecsstemplates.org
-Released for free under a Creative Commons Attribution 3.0 License
-
-Name       : Erasure
-Description: A two-column, fixed-width design with a dark color scheme.
-Version    : 1.0
-Released   : 20120205
--->
-<html xmlns="http://www.w3.org/1999/xhtml">
+<!DOCTYPE html>
+<html lang="uk">
 <head>
-<meta name="description" content="" />
-<meta name="keywords" content="" />
-<meta http-equiv="content-type" content="text/html; charset=utf-8" />
-<title>Space Research in Uzhgorod</title>
-<link href="https://fonts.googleapis.com/css?family=Oswald" rel="stylesheet" type="text/css" />
+<meta charset="utf-8" />
+<meta name="description" content="Laboratory of Space Research at Uzhhorod National University" />
+<meta name="keywords" content="space research, satellites, asteroids, variable stars" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{% block title %}Laboratory of Space Research{% endblock %}</title>
+<link href="https://fonts.googleapis.com/css?family=Oswald" rel="stylesheet" />
 
     <!--  ?v={random number/string}   to add random number and update cache-->
     <link rel="stylesheet" type="text/css" href="{{url_for('static', filename='style.css')}}" />
     <link rel="shortcut icon" href="{{url_for('static', filename='favicon.ico')}}" type="image/x-icon">
     <!--<link rel="icon" type="image/ico" href="{{STATIC_PREFIX}}favicon.ico">-->
 
-    <script type="text/javascript" src="{{url_for('static', filename='js/jquery-3.5.1.js')}}"></script>
-    <script type="text/javascript" src="{{url_for('static', filename='js/jquery.dataTables.min.js')}}"></script>
+    <script src="{{url_for('static', filename='js/jquery-3.5.1.js')}}"></script>
+    <script src="{{url_for('static', filename='js/jquery.dataTables.min.js')}}"></script>
     <link href="{{url_for('static', filename='jquery.dataTables.min.css')}}" rel="stylesheet">
 
 </head>
 
 <body>
 <div id="wrapper">
-	<div id="header">
+	<header id="header">
         <div id="logo_obs">
         <img class="alignleft" src="{{url_for('static', filename='obs_logo_gray.png') }}"
                     width="80" height="100" alt="" />
         </div>
 		<div id="logo">
-			<h1><a href="#">LSR</a></h1>
+			<h1><a href="{{ url_for('home.index') }}">LSR</a></h1>
             <h2>Laboratory of Space Research, UzhU</h2>
-{#			<h2>Space research in Uzhhorod</h2>#}
 		</div>
-        <div id="uname">
+        <div id="account-menu" aria-label="User account">
             {% if current_user and current_user.is_authenticated %}
-{#            {% if usr is defined %}#}
-{#                <a> Logged in as:</a> {{usr.username}}#}
-                <a> Logged in as:</a> {{current_user.username}}
-                <a href="{{ url_for('auth.logout')}}">Logout</a>
+            <details>
+                <summary>
+                    <span class="account-status" aria-label="Logged in"></span>
+                    {{ current_user.username }}
+                </summary>
+                <div class="account-menu">
+                    <div class="account-summary">
+                        <strong>{{ current_user.username }}</strong>
+                        <span>
+                            {% if current_user.is_admin %}Administrator
+                            {% elif current_user.sat_access or current_user.eb_access %}Researcher
+                            {% else %}Observer{% endif %}
+                        </span>
+                        {% if current_user.site_name %}
+                        <small>{{ current_user.site_name }}</small>
+                        {% endif %}
+                    </div>
+                    <form action="{{ url_for('auth.logout') }}" method="post">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+                        <button type="submit" class="account-logout">Log out</button>
+                    </form>
+                </div>
+            </details>
             {% else %}
-            <a>Please Log in</a>
+            <a class="account-login-button" href="{{ url_for('auth.login') }}">Log in</a>
             {% endif %}
         </div>
-		<div id="menu">
+		<nav id="menu" aria-label="Main navigation">
 			<ul>
-				<li class="first current_page_item"><a href="{{ url_for('home.index') }}">Homepage</a></li>
-{#                <li class="first current_page_item"><a href="index.html">Homepage</a></li>#}
-{#				<li><a href="{{ url_for('eb_list') }}">EB List</a></li>#}
-{#                <div class="dropdown">#}
-{#                    <span><li><a>Projects</a></li></span>#}
-{#                    <div class="dropdown-content">#}
-{#                        <li> <a> Artificial Satellites </a></li>#}
-{#                        <li> <a> Variable Stars </a></li>#}
-{#                        <li> <a> Asteroids </a></li>#}
-{#                    </div>#}
-{#                </div>#}
+				<li class="first{% if request.endpoint == 'home.index' %} current_page_item{% endif %}"><a href="{{ url_for('home.index') }}">Homepage</a></li>
+                <li class="nav-dropdown">
+                    <details>
+                        <summary>Research</summary>
+                        <div class="dropdown-content">
+                            <a href="{{ url_for('sat.sat_phot') }}">RSO photometry DB</a>
+                            <a href="{{ url_for('eb.eb_phot') }}">Variable stars</a>
+                            <a href="https://hebe.astro.amu.edu.pl/p_about.php">Asteroids</a>
+                            <a href="{{ url_for('sat_view.sat_select') }}">LEO pass prediction</a>
+                        </div>
+                    </details>
+                </li>
 				<li><a href="{{ url_for('home.about') }}">About</a></li>
-                <li><a href="{{ url_for('auth.login')}}">Login</a> </li>
-				<li class="last"><a href="{{ url_for('home.contact')}}">Contact</a></li>
+				<li class="last"><a href="{{ url_for('home.contact') }}">Contact</a></li>
 			</ul>
-        </div>
+        </nav>
 			<br class="clearfix" />
-        </div>
-		</div>
-	</div>
-    <div id="page">
+        </header>
+    <main id="page">
             <div id="content">
-                <!--CONTENT-->
                 {% block content %}
-
                 {% endblock %}
-                <!--CONTENT-->
             </div>
-
-<!--            {% block page %} {% endblock %}-->
       <br class="clearfix" />
-    </div>
+    </main>
 
 <div id="flask_messages" style="text-align: center;">
     {% with messages = get_flashed_messages() %}
@@ -97,10 +99,37 @@ Released   : 20120205
     {% endwith %}
 </div>
 
-</div>
-<div id="footer">
+<footer id="footer">
     &copy;Copyright 2013 - <script>document.write(new Date().getFullYear())</script>. All rights reserved
-<!--	&copy;Copyright 2013-{{year}}. All rights reserved.-->
+</footer>
 </div>
+<script>
+const headerDropdowns = document.querySelectorAll("#header details");
+
+headerDropdowns.forEach(function (dropdown) {
+    dropdown.addEventListener("toggle", function () {
+        if (!dropdown.open) return;
+        headerDropdowns.forEach(function (other) {
+            if (other !== dropdown) other.open = false;
+        });
+    });
+});
+
+document.addEventListener("click", function (event) {
+    headerDropdowns.forEach(function (dropdown) {
+        if (!dropdown.contains(event.target)) {
+            dropdown.open = false;
+        }
+    });
+});
+
+document.querySelectorAll("#header details a, #header details form").forEach(function (control) {
+    control.addEventListener("click", function () {
+        headerDropdowns.forEach(function (dropdown) {
+            dropdown.open = false;
+        });
+    });
+});
+</script>
 </body>
 </html>

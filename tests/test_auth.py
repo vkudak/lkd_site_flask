@@ -40,6 +40,10 @@ def test_login(client, app):
     assert response.status_code == 302
     assert '/' in response.headers['Location']
 
+    homepage = client.get("/")
+    assert b"LogUser" in homepage.data
+    assert b"Log out" in homepage.data
+
 
 def test_bad_user_login(client):
     response = client.post("/login", data={
